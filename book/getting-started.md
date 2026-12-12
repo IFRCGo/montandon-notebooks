@@ -1,166 +1,117 @@
 # Getting Started
 
-:::{admonition} Prerequisites
-:class: tip
-- Python 3.9+
-- Git
-- A modern web browser
-- An [IFRC GO Platform](https://go.ifrc.org/) account for API access
-:::
+[Open Recipe 1](notebooks/01_Getting_Started_Montandon_STAC_API.ipynb) to explore the Montandon catalogue. You can read the saved results and expand **Source** to see the Python without signing in or installing anything.
 
----
+To change a search, get your personal token and run Recipe 1 in Google Colab or JupyterLab.
 
-## Run in the Cloud (No Install)
+## Get a Montandon token
 
-Click any badge below to open a notebook in a live **Binder** or **Google Colab** environment —
-all dependencies are pre-installed.
+1. Sign in to [IFRC GO](https://go.ifrc.org/) with an approved account.
+2. Open **Account → Account Details** and find **External Connections**.
+3. Under **Montandon – Global Crisis Data Bank**, select **Generate new token**. Store the token privately.
 
-| # | Recipe | Binder | Colab |
-|---|--------|--------|-------|
-| 01 | Connecting to the STAC API | [![Binder](https://mybinder.org/badge_logo.svg)](https://mybinder.org/v2/gh/IFRCGo/montandon-notebooks/main?urlpath=lab/tree/book/notebooks/01_Getting_Started_Montandon_STAC_API.ipynb) | [![Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/IFRCGo/montandon-notebooks/blob/main/book/notebooks/01_Getting_Started_Montandon_STAC_API.ipynb) |
-| 02 | Multi-Source Hazard Analysis | [![Binder](https://mybinder.org/badge_logo.svg)](https://mybinder.org/v2/gh/IFRCGo/montandon-notebooks/main?urlpath=lab/tree/book/notebooks/02_Montandon_data_analysis.ipynb) | [![Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/IFRCGo/montandon-notebooks/blob/main/book/notebooks/02_Montandon_data_analysis.ipynb) |
-| 03 | Time-Series Decomposition | [![Binder](https://mybinder.org/badge_logo.svg)](https://mybinder.org/v2/gh/IFRCGo/montandon-notebooks/main?urlpath=lab/tree/book/notebooks/03_Time_Series_Analysis.ipynb) | [![Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/IFRCGo/montandon-notebooks/blob/main/book/notebooks/03_Time_Series_Analysis.ipynb) |
-| 04 | Cyclone Track Animation | [![Binder](https://mybinder.org/badge_logo.svg)](https://mybinder.org/v2/gh/IFRCGo/montandon-notebooks/main?urlpath=lab/tree/book/notebooks/04_Recent_Cyclone_Tracking.ipynb) | [![Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/IFRCGo/montandon-notebooks/blob/main/book/notebooks/04_Recent_Cyclone_Tracking.ipynb) |
-| 05 | Earthquake Cluster Maps | [![Binder](https://mybinder.org/badge_logo.svg)](https://mybinder.org/v2/gh/IFRCGo/montandon-notebooks/main?urlpath=lab/tree/book/notebooks/05_Earthquakes_visualization.ipynb) | [![Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/IFRCGo/montandon-notebooks/blob/main/book/notebooks/05_Earthquakes_visualization.ipynb) |
-| 06 | Cold-Wave Impact Dashboard | [![Binder](https://mybinder.org/badge_logo.svg)](https://mybinder.org/v2/gh/IFRCGo/montandon-notebooks/main?urlpath=lab/tree/book/notebooks/06_Snow_Cold_Wave_Impact_Analysis.ipynb) | [![Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/IFRCGo/montandon-notebooks/blob/main/book/notebooks/06_Snow_Cold_Wave_Impact_Analysis.ipynb) |
-| 07 | Cascading-Impact Analysis | [![Binder](https://mybinder.org/badge_logo.svg)](https://mybinder.org/v2/gh/IFRCGo/montandon-notebooks/main?urlpath=lab/tree/book/notebooks/07_cascading_impacts_analysis.ipynb) | [![Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/IFRCGo/montandon-notebooks/blob/main/book/notebooks/07_cascading_impacts_analysis.ipynb) |
-| 08 | Queryables & CQL2 Reference | [![Binder](https://mybinder.org/badge_logo.svg)](https://mybinder.org/v2/gh/IFRCGo/montandon-notebooks/main?urlpath=lab/tree/book/notebooks/08_Queryables_Deep_Dive.ipynb) | [![Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/IFRCGo/montandon-notebooks/blob/main/book/notebooks/08_Queryables_Deep_Dive.ipynb) |
-| 09 | EM-DAT People-Impact Mining | [![Binder](https://mybinder.org/badge_logo.svg)](https://mybinder.org/v2/gh/IFRCGo/montandon-notebooks/main?urlpath=lab/tree/book/notebooks/09_EMDAT_Impact_Analysis.ipynb) | [![Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/IFRCGo/montandon-notebooks/blob/main/book/notebooks/09_EMDAT_Impact_Analysis.ipynb) |
-| 10 | Crete Flood from Satellite Imagery | [![Binder](https://mybinder.org/badge_logo.svg)](https://mybinder.org/v2/gh/IFRCGo/montandon-notebooks/main?urlpath=lab/tree/book/notebooks/10_CEMS_Flood_Satellite_Imagery.ipynb) | [![Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/IFRCGo/montandon-notebooks/blob/main/book/notebooks/10_CEMS_Flood_Satellite_Imagery.ipynb) |
+See the [Montandon access guide](https://montandondata.org/get-started.html) for registration and account instructions.
 
-:::{note}
-Binder may take 1–3 minutes to start if the Docker image is not cached.
-Once loaded, all dependencies are ready.
-:::
+Recipes 1–4 use the [Montandon STAC API](https://montandon-eoapi.ifrc.org/stac). Each live search requires your own `MONTANDON_API_TOKEN`. Use the masked prompt if you prefer to enter it only for the current session.
 
----
+## Run your first search
 
-## Local Setup
-
-### Step 1: Obtain an API Token
-
-:::{important}
-The Montandon STAC API requires **Bearer Token** authentication.
-You must have a valid token before any data can be retrieved.
-:::
-
-#### How to Get Your Token
-
-1. Navigate to [GO platform](https://go.ifrc.org/) and
-   click **Sign In**.
-2. Go to **Account Settings** → **API Tokens**.
-3. Click **Generate New Token**, name it (e.g., *Montandon Cookbook*),
-   and copy the value immediately.
-
-:::{warning}
-**Never** commit your API token to version control or share it publicly.
-Store it in an environment variable or a `.env` file that is listed in
-your `.gitignore`.
-:::
-
-### Step 2: Set Up Your Environment
-
-#### Clone and Install
-
-```bash
-git clone https://github.com/IFRCGo/montandon-notebooks.git
-cd montandon-notebooks
-pip install uv   # one-time setup
-uv sync          # resolves and installs all dependencies
-```
-
-#### Configure Your Token
+On a recipe page, **Open in Colab** opens that notebook. You can also select **Open in Google Colab** from the rocket menu beside **Downloads**. For a local copy, choose **Downloads** and select the `.ipynb` file.
 
 ::::{tab-set}
-:::{tab-item} macOS/Linux
+:::{tab-item} Google Colab
+1. [Open Recipe 1 in Google Colab](https://colab.research.google.com/github/IFRCGo/montandon-notebooks/blob/main/book/notebooks/01_Getting_Started_Montandon_STAC_API.ipynb). The first code cell installs `pystac-client`.
+2. Open **Secrets** using the key icon. Add `MONTANDON_API_TOKEN` as the name and your token as the value. Enable **Notebook access** for this recipe. For a single session, skip this step and use the masked prompt.
+3. Choose **Runtime → Run all**. If prompted, enter your token in the hidden input.
+:::
+
+:::{tab-item} Local
+Download Recipe 1. In a Python 3.12+ environment, open a terminal in the download folder and run
+
 ```bash
-export MONTANDON_API_TOKEN='your_token_here'
+python -m pip install jupyterlab pystac-client==0.9.1 pandas
+python -m jupyterlab
 ```
 
-To make this permanent, add it to your shell profile:
-```bash
-echo "export MONTANDON_API_TOKEN='your_token_here'" >> ~/.bashrc
-# or for zsh users:
-echo "export MONTANDON_API_TOKEN='your_token_here'" >> ~/.zshrc
-```
+Open `01_Getting_Started_Montandon_STAC_API.ipynb` and choose **Run → Run All Cells**. Enter your token at the masked prompt. If you already set `MONTANDON_API_TOKEN` in your environment, the notebook reads it automatically.
+
+To install the cookbook from GitHub, follow the [repository setup instructions](https://github.com/IFRCGo/montandon-notebooks#run-locally).
 :::
 
-:::{tab-item} Windows (PowerShell)
-```powershell
-$env:MONTANDON_API_TOKEN = "your_token_here"
-```
-
-To make this permanent:
-```powershell
-[System.Environment]::SetEnvironmentVariable('MONTANDON_API_TOKEN', 'your_token_here', 'User')
-```
-:::
-
-:::{tab-item} Windows (Command Prompt)
-```cmd
-set MONTANDON_API_TOKEN=your_token_here
-```
-
-To make this permanent:
-```cmd
-setx MONTANDON_API_TOKEN "your_token_here"
-```
-:::
 ::::
 
-### Step 3: Launch Jupyter
+**Check your run.** In Step 2, look for **Connected to Montandon STAC API** and the date of your run. Step 3 lists the collections. Step 4 retrieves a sample of items. Change the date range in Step 5 and rerun the search to see which records change.
 
-```bash
-uv run jupyter lab
-```
+Keep tokens out of code cells, saved outputs, screenshots and Git.
 
-Navigate to `book/notebooks/` and open any recipe.
+## Choose a recipe
 
-### Step 4: Verify Your Setup
+Start with the first two recipes to learn how to search. A *queryable* is a property the catalogue lets you filter on. Recipe 2 shows each property’s description and data type before you build a filter.
 
-Open **Recipe 1** (`01_Getting_Started_Montandon_STAC_API.ipynb`) and execute
-the first three cells. You should see:
+The numbers below follow the cookbook order. For example, Recipe 2 opens `08_Queryables_Deep_Dive.ipynb`. Use each notebook’s **Environment Setup** for its libraries and any additional data.
 
-- All libraries import without errors
-- The `MONTANDON_API_TOKEN` environment variable is detected
-- A successful connection message from the STAC API
-- Sample items returned from `gdacs-events`
+### Part I — Foundations
 
-:::{admonition} Pre-Executed Outputs
-:class: note
-This Jupyter Book ships with cached cell outputs so you can **read results
-without running code** or providing a token. To fetch *live* data, run the
-notebooks locally or via Binder.
+| Recipe | Run |
+|---|---|
+| [1. Connecting to the STAC API](notebooks/01_Getting_Started_Montandon_STAC_API.ipynb) | [Recipe 1 in Colab](https://colab.research.google.com/github/IFRCGo/montandon-notebooks/blob/main/book/notebooks/01_Getting_Started_Montandon_STAC_API.ipynb) |
+| [2. Queryables & CQL2 Reference](notebooks/08_Queryables_Deep_Dive.ipynb) | [Recipe 2 in Colab](https://colab.research.google.com/github/IFRCGo/montandon-notebooks/blob/main/book/notebooks/08_Queryables_Deep_Dive.ipynb) |
+
+### Part II — Data Analysis Recipes
+
+| Recipe | Run |
+|---|---|
+| [3. Multi-Source Hazard Analysis](notebooks/02_Montandon_data_analysis.ipynb) | [Recipe 3 in Colab](https://colab.research.google.com/github/IFRCGo/montandon-notebooks/blob/main/book/notebooks/02_Montandon_data_analysis.ipynb) |
+| [4. Time-Series Decomposition](notebooks/03_Time_Series_Analysis.ipynb) | [Recipe 4 in Colab](https://colab.research.google.com/github/IFRCGo/montandon-notebooks/blob/main/book/notebooks/03_Time_Series_Analysis.ipynb) |
+| [5. EM-DAT People-Impact Mining](notebooks/09_EMDAT_Impact_Analysis.ipynb) | [Recipe 5 in Colab](https://colab.research.google.com/github/IFRCGo/montandon-notebooks/blob/main/book/notebooks/09_EMDAT_Impact_Analysis.ipynb) |
+
+### Part III — Visualization Recipes
+
+| Recipe | Run |
+|---|---|
+| [6. Cyclone Track Animation](notebooks/04_Recent_Cyclone_Tracking.ipynb) | [Recipe 6 in Colab](https://colab.research.google.com/github/IFRCGo/montandon-notebooks/blob/main/book/notebooks/04_Recent_Cyclone_Tracking.ipynb) |
+| [7. Earthquake Cluster Maps](notebooks/05_Earthquakes_visualization.ipynb) | [Recipe 7 in Colab](https://colab.research.google.com/github/IFRCGo/montandon-notebooks/blob/main/book/notebooks/05_Earthquakes_visualization.ipynb) |
+| [8. Cold-Wave Impact Dashboard](notebooks/06_Snow_Cold_Wave_Impact_Analysis.ipynb) | [Recipe 8 in Colab](https://colab.research.google.com/github/IFRCGo/montandon-notebooks/blob/main/book/notebooks/06_Snow_Cold_Wave_Impact_Analysis.ipynb) |
+
+### Part IV — Advanced Recipes
+
+| Recipe | Run |
+|---|---|
+| [9. Cascading-Impact Analysis](notebooks/07_cascading_impacts_analysis.ipynb) | [Recipe 9 in Colab](https://colab.research.google.com/github/IFRCGo/montandon-notebooks/blob/main/book/notebooks/07_cascading_impacts_analysis.ipynb) |
+| [10. Crete Flood from Satellite Imagery](notebooks/10_CEMS_Flood_Satellite_Imagery.ipynb) | [Recipe 10 in Colab](https://colab.research.google.com/github/IFRCGo/montandon-notebooks/blob/main/book/notebooks/10_CEMS_Flood_Satellite_Imagery.ipynb) |
+
+## Explore the figures and maps
+
+**Recipe 3 · Storm Boris.** Choose **Table** on either interactive map to read the values for the current filters. Optional shading shows country totals. It cannot tell you which areas flooded.
+
+- **Map 1** counts provider IDs tagged to each country. Zero means the search found no matching IDs.
+- **Map 2** shows one reported impact measure at a time. A dash means the selected report has no figure.
+
+:::{dropdown} What do I need to rebuild the IFRC maps?
+The saved maps can be explored without a Mapbox token. To rebuild them, supply `MAPBOX_API_TOKEN` with access to the IFRC basemap, alongside your Montandon token. Recipes 1, 2 and 4 need no map files.
+
+Follow the [IFRC mapping guide](https://go-wiki.ifrc.org/en/user_guide/making_maps_using_mapbox) to find `GO-admin-json/country/Europe`. Copy these six country GeoJSON files beside the notebook or upload them to **Files** in Colab.
+
+- `AUT-country.json`, `CZE-country.json`, `HUN-country.json`
+- `POL-country.json`, `ROU-country.json`, `SVK-country.json`
+
+In Colab, grant the notebook access to both secrets or use the masked prompts. Run the cells in order.
 :::
+
+**Recipe 4 · Bangladesh.** Compare flood and cyclone starts on the same scale. In the saved example, four flood IDs start in June and seven cyclone IDs start in May. Check the monthly table below the chart to see the other months.
+
+In Recipes 3 and 4, expand **View figure data** where available to inspect the plotted values. When you run the notebooks, look in `recipe3_outputs` and `recipe4_outputs` for the charts and CSVs. Recipe 3 also saves the interactive maps as HTML.
 
 ## Troubleshooting
 
-:::{dropdown} {kbd}`ImportError`: No module named `pystac_client`
-Run `uv sync` from the repository root to install all pinned dependencies.
+:::{dropdown} The API returned 401 Unauthorized
+Check that you have a current Montandon token from IFRC GO. In Colab, check the secret name and notebook access. Locally, remove an expired environment variable or replace it before restarting Jupyter. Rerun the connection cell without printing the token.
 :::
 
-:::{dropdown} {kbd}`401 Unauthorized` from the API
-Your token may be missing, invalid, or expired.
-
-* Verify the variable is set: `echo $MONTANDON_API_TOKEN`
-* Re-generate a token at [Go Platform](https://go.ifrc.org/)
+:::{dropdown} Python cannot find a library
+Install the packages listed under **Environment Setup** for that recipe. In JupyterLab, check that the notebook kernel uses the same Python environment where you installed the packages. Restart the kernel and run the cells in order.
 :::
 
-:::{dropdown} Folium maps not rendering in JupyterLab
-Ensure JavaScript is enabled and try:
-```bash
-jupyter labextension install @jupyter-widgets/jupyterlab-manager
-```
-As a fallback, save the map to HTML: `m.save("map.html")` and open in a
-browser.
+:::{dropdown} A map is blank or a country file is missing
+Check the six filenames above and the Mapbox token’s access to the IFRC style. The interactive maps load Leaflet over the internet. If the interactive view is unavailable, use the country coverage table and **Map 2 data** in the saved notebook.
 :::
-
----
-
-## What's Next?
-
-1. Start with [Recipe 1 — Connecting to the STAC API](notebooks/01_Getting_Started_Montandon_STAC_API)
-2. Explore the [Queryables Deep Dive](notebooks/08_Queryables_Deep_Dive) to
-   master CQL2 filtering
-3. Try modifying queries to analyse your own region or hazard type
-4. Build your own visualisations using the helper functions from any recipe
