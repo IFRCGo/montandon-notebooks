@@ -1,159 +1,84 @@
-# Montandon Data Fetching Examples
+# Montandon Data Cookbook
 
-Example notebooks demonstrating usage of the Montandon API / STAC data catalog.
+Explore disaster records through the IFRC Montandon SpatioTemporal Asset Catalog (STAC) API. The [online cookbook](https://ifrcgo.org/montandon-notebooks/) includes saved results you can read without a token. Expand **Source** to see how a search or figure was made.
 
-## Authentication Required
+[Getting Started](https://ifrcgo.org/montandon-notebooks/getting-started/) · [Open Recipe 1 in Colab](https://colab.research.google.com/github/IFRCGo/montandon-notebooks/blob/main/book/notebooks/01_Getting_Started_Montandon_STAC_API.ipynb) · [Browse the notebooks](book/notebooks/)
 
-The Montandon STAC API staging environment now requires authentication using a Bearer Token from the IFRC OpenID Connect system.
+## Run Recipes 1–4
 
-**API Endpoint:** https://montandon-eoapi-stage.ifrc.org/
+These recipes query the [Montandon STAC API](https://montandon-eoapi.ifrc.org/stac). For live searches, sign in to [IFRC GO](https://go.ifrc.org/) and generate a personal Montandon token under **Account → Account Details → External Connections**. See the [Montandon access guide](https://montandondata.org/get-started.html).
 
-**To get your API token:**
+Use the masked prompt or provide `MONTANDON_API_TOKEN` through your local environment or Colab Secrets. Keep tokens out of code, outputs and version control.
 
-1. Visit: https://goadmin-stage.ifrc.org/
-2. Log in with your IFRC credentials
-3. Navigate to your account settings to generate an API token
-4. When running notebooks, you'll be prompted to enter your token securely
+### Google Colab
 
-**Setting token as environment variable (optional):**
+1. Choose a Colab link below. On a cookbook recipe page, use **Open in Colab** or the rocket menu beside **Downloads**.
+2. To use a saved token, open **Secrets**, add `MONTANDON_API_TOKEN` and enable **Notebook access** for that recipe.
+3. Follow **Environment Setup** and select **Runtime → Run all**. Recipe 3 needs the map inputs listed below.
 
-```bash
-# PowerShell
-$env:MONTANDON_API_TOKEN = "your_token_here"
+### Run locally
 
-# Bash/Linux
-export MONTANDON_API_TOKEN="your_token_here"
-```
-
-## Run in Binder
-
-Click to open the notebooks in an interactive environment:
-
-[![Binder](https://mybinder.org/badge_logo.svg)](https://mybinder.org/v2/gh/arunissun/Montandon-Data-Fetching-Examples/HEAD)
-
-**Notes:**
-
-- When using Binder, you'll need to provide your own API token when prompted in the notebooks.
-- First build may take 5-10 minutes. Subsequent launches use cached builds and start in ~1-2 minutes.
-- Environment configuration is in `.binder/` directory for optimized caching.
-
-## Run in Google Colab
-
-You can run any notebook directly in Google Colab:
-
-1. **Open a notebook in Colab:**
-
-   - Navigate to the notebook in the `montandon_notebooks/` folder on GitHub
-   - Click the "Open in Colab" badge, or
-   - Use this URL pattern: `https://colab.research.google.com/github/arunissun/Montandon-Data-Fetching-Examples/blob/master/montandon_notebooks/<notebook_name>.ipynb`
-
-2. **Install dependencies first:** Add and run this cell at the top of the notebook:
-
-   ```python
-   # Install required packages for Google Colab
-   !pip install -q pystac-client pandas folium matplotlib seaborn plotly statsmodels pymannkendall geopandas shapely requests ipywidgets
-   ```
-
-3. **Set your API token:** Add this cell before running the notebook:
-
-   ```python
-   import os
-   from getpass import getpass
-
-   # Set your Montandon API token
-   os.environ['MONTANDON_API_TOKEN'] = getpass('Enter your Montandon API token: ')
-   ```
-
-**Quick Links to Notebooks:**
-
-| Notebook                       | Open in Colab                                                                                                                                                                                                                                 |
-| ------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 01 - Getting Started           | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/arunissun/Montandon-Data-Fetching-Examples/blob/master/montandon_notebooks/01_Getting_Started_Montandon_STAC_API.ipynb) |
-| 02 - Data Analysis             | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/arunissun/Montandon-Data-Fetching-Examples/blob/master/montandon_notebooks/02_Montandon_data_analysis.ipynb)            |
-| 03 - Time Series Analysis      | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/arunissun/Montandon-Data-Fetching-Examples/blob/master/montandon_notebooks/03_Time_Series_Analysis.ipynb)               |
-| 04 - Cyclone Tracking          | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/arunissun/Montandon-Data-Fetching-Examples/blob/master/montandon_notebooks/04_Recent_Cyclone_Tracking.ipynb)            |
-| 05 - Earthquakes Visualization | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/arunissun/Montandon-Data-Fetching-Examples/blob/master/montandon_notebooks/05_Earthquakes_visualization.ipynb)          |
-| 06 - Snow/Cold Wave Analysis   | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/arunissun/Montandon-Data-Fetching-Examples/blob/master/montandon_notebooks/06_Snow_Cold_Wave_Impact_Analysis.ipynb)     |
-| 07 - Cascading Impacts         | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/arunissun/Montandon-Data-Fetching-Examples/blob/master/montandon_notebooks/07_cascading_impacts_analysis.ipynb)         |
-| 08 - Queryables Deep Dive      | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/arunissun/Montandon-Data-Fetching-Examples/blob/master/montandon_notebooks/08_Queryables_Deep_Dive.ipynb)               |
-| 09 - EM-DAT Impact Analysis    | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/arunissun/Montandon-Data-Fetching-Examples/blob/master/montandon_notebooks/09_EMDAT_Impact_Analysis.ipynb)               |
-| 10 - Crete Flood Imagery       | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/IFRCGo/montandon-notebooks/blob/main/book/notebooks/10_CEMS_Flood_Satellite_Imagery.ipynb) |
-
-## Run Locally
-
-### Prerequisites
-
-- Python 3.12+
-- [uv](https://docs.astral.sh/uv/) (recommended) or pip
-
-### Option 1: Using uv (Recommended)
+Use Python 3.12+ and Git. Clone the repository and start JupyterLab with [uv](https://docs.astral.sh/uv/).
 
 ```bash
-# Install uv if you haven't already
-curl -LsSf https://astral.sh/uv/install.sh | sh
-
-# Clone the repository
-git clone https://github.com/arunissun/Montandon-Data-Fetching-Examples.git
-cd Montandon-Data-Fetching-Examples
-
-# Install dependencies and run JupyterLab
+git clone https://github.com/IFRCGo/montandon-notebooks.git
+cd montandon-notebooks
 uv sync
 uv run jupyter lab
 ```
 
-### Option 2: Using pip
+If you use pip, activate a virtual environment in the cloned repository and run these commands instead of the two `uv` commands.
 
 ```bash
-# Clone the repository
-git clone https://github.com/arunissun/Montandon-Data-Fetching-Examples.git
-cd Montandon-Data-Fetching-Examples
-
-# Create a virtual environment
-python -m venv venv
-
-# Activate virtual environment
-# On Windows:
-venv\Scripts\activate
-# On Linux/Mac:
-source venv/bin/activate
-
-# Install dependencies
-pip install -r requirements.txt
-
-# Run JupyterLab
-jupyter lab
+python -m pip install -r requirements.txt
+python -m jupyterlab
 ```
 
-### Set API Token as Environment Variable
+Open `book/notebooks/01_Getting_Started_Montandon_STAC_API.ipynb` and choose **Run → Run All Cells**. Look for the connection message in Step 2 and a sample of records in Step 4. Each recipe also includes setup instructions for running the downloaded notebook on its own.
 
-**PowerShell (Windows):**
+### Recipe 3 map inputs
 
-```powershell
-$env:MONTANDON_API_TOKEN = "your_token_here"
-```
+To rebuild the maps, provide `MAPBOX_API_TOKEN` with access to the IFRC basemap. Follow the [IFRC mapping guide](https://go-wiki.ifrc.org/en/user_guide/making_maps_using_mapbox) to find `GO-admin-json/country/Europe`. Place `AUT-country.json`, `CZE-country.json`, `HUN-country.json`, `POL-country.json`, `ROU-country.json` and `SVK-country.json` beside the notebook or upload them to **Files** in Colab.
 
-**Bash/Linux/Mac:**
+The saved maps open without your own Mapbox token. Choose **Table** to read the country values for the active filters. The labels show country totals. They do not locate individual events or trace flood boundaries.
 
-```bash
-export MONTANDON_API_TOKEN="your_token_here"
-```
+### Inspect the results
+
+Recipe 2 exports its filtered records to CSV. Recipes 3 and 4 include figure data tables and write CSVs and PNGs to `recipe3_outputs/` and `recipe4_outputs/`. Recipe 3 also exports its two interactive maps as HTML. Download any files you want to keep before ending a Colab session.
 
 ## Notebooks
 
-All notebooks are located in the `montandon_notebooks/` folder:
+The [cookbook contents](book/myst.yml) define the reading order. File prefixes are retained for existing links, so Recipe 2 uses `08_Queryables_Deep_Dive.ipynb`.
 
-| #   | Notebook                                      | Description                                                     | Key Packages                                      |
-| --- | --------------------------------------------- | --------------------------------------------------------------- | ------------------------------------------------- |
-| 01  | `01_Getting_Started_Montandon_STAC_API.ipynb` | Introduction to the Montandon STAC API and basic data retrieval | pystac-client, pandas, matplotlib, seaborn        |
-| 02  | `02_Montandon_data_analysis.ipynb`            | Data analysis and interactive map visualization                 | pystac-client, pandas, folium, matplotlib         |
-| 03  | `03_Time_Series_Analysis.ipynb`               | Time series analysis with parallel processing                   | pystac-client, statsmodels, pymannkendall, pandas |
-| 04  | `04_Recent_Cyclone_Tracking.ipynb`            | Tracking recent cyclone events                                  | pystac-client, pystac, folium, pandas             |
-| 05  | `05_Earthquakes_visualization.ipynb`          | Interactive earthquake visualization                            | pystac-client, folium, ipywidgets, pandas         |
-| 06  | `06_Snow_Cold_Wave_Impact_Analysis.ipynb`     | Winter hazard impact analysis                                   | pystac-client, plotly, pandas, seaborn            |
-| 07  | `07_cascading_impacts_analysis.ipynb`         | Cascading disaster impact analysis                              | pystac-client, geopandas, folium, pandas          |
-| 08  | `08_Queryables_Deep_Dive.ipynb`               | Deep dive into STAC API queryables and CQL2 filtering           | pystac-client, requests, plotly, pandas           |
-| 09  | `09_EMDAT_Impact_Analysis.ipynb`              | EM-DAT people impact analysis with memory-optimized CSV export  | pystac-client, csv, pandas                        |
-| 10  | `book/notebooks/10_CEMS_Flood_Satellite_Imagery.ipynb` | Crete flood from satellite imagery: extent, depth, land and buildings | pystac-client, rasterio, lonboard, manywidgets |
+### Part I — Foundations
+
+| Notebook | What to explore | Run |
+|---|---|---|
+| [1. Connecting to the STAC API](book/notebooks/01_Getting_Started_Montandon_STAC_API.ipynb) | Connect to the catalogue, search collections and trace a shelter figure to a GDACS record from the 2024 floods in Spain. | [Colab](https://colab.research.google.com/github/IFRCGo/montandon-notebooks/blob/main/book/notebooks/01_Getting_Started_Montandon_STAC_API.ipynb) |
+| [2. Queryables & CQL2 Reference](book/notebooks/08_Queryables_Deep_Dive.ipynb) | Look up property descriptions and types, then compare flood, earthquake and displacement searches in the Philippines. | [Colab](https://colab.research.google.com/github/IFRCGo/montandon-notebooks/blob/main/book/notebooks/08_Queryables_Deep_Dive.ipynb) |
+
+### Part II — Data Analysis Recipes
+
+| Notebook | What to explore | Run |
+|---|---|---|
+| [3. Multi-Source Hazard Analysis](book/notebooks/02_Montandon_data_analysis.ipynb) | Compare provider IDs and explore Storm Boris records on IFRC maps. Switch to a table to see the same filtered values. | [Colab](https://colab.research.google.com/github/IFRCGo/montandon-notebooks/blob/main/book/notebooks/02_Montandon_data_analysis.ipynb) |
+| [4. Time-Series Decomposition](book/notebooks/03_Time_Series_Analysis.ipynb) | Compare flood and cyclone starts in South Asia. Separate seasonal variation from trend and check the Bangladesh example. | [Colab](https://colab.research.google.com/github/IFRCGo/montandon-notebooks/blob/main/book/notebooks/03_Time_Series_Analysis.ipynb) |
+| [5. EM-DAT People-Impact Mining](book/notebooks/09_EMDAT_Impact_Analysis.ipynb) | EM-DAT people impact analysis with memory-optimized CSV export | [Colab](https://colab.research.google.com/github/IFRCGo/montandon-notebooks/blob/main/book/notebooks/09_EMDAT_Impact_Analysis.ipynb) |
+
+### Part III — Visualization Recipes
+
+| Notebook | What to explore | Run |
+|---|---|---|
+| [6. Cyclone Track Animation](book/notebooks/04_Recent_Cyclone_Tracking.ipynb) | Tracking recent cyclone events | [Colab](https://colab.research.google.com/github/IFRCGo/montandon-notebooks/blob/main/book/notebooks/04_Recent_Cyclone_Tracking.ipynb) |
+| [7. Earthquake Cluster Maps](book/notebooks/05_Earthquakes_visualization.ipynb) | Interactive earthquake visualization | [Colab](https://colab.research.google.com/github/IFRCGo/montandon-notebooks/blob/main/book/notebooks/05_Earthquakes_visualization.ipynb) |
+| [8. Cold-Wave Impact Dashboard](book/notebooks/06_Snow_Cold_Wave_Impact_Analysis.ipynb) | Winter hazard impact analysis | [Colab](https://colab.research.google.com/github/IFRCGo/montandon-notebooks/blob/main/book/notebooks/06_Snow_Cold_Wave_Impact_Analysis.ipynb) |
+
+### Part IV — Advanced Recipes
+
+| Notebook | What to explore | Run |
+|---|---|---|
+| [9. Cascading-Impact Analysis](book/notebooks/07_cascading_impacts_analysis.ipynb) | Cascading disaster impact analysis | [Colab](https://colab.research.google.com/github/IFRCGo/montandon-notebooks/blob/main/book/notebooks/07_cascading_impacts_analysis.ipynb) |
+| [10. Crete Flood from Satellite Imagery](book/notebooks/10_CEMS_Flood_Satellite_Imagery.ipynb) | Crete flood from satellite imagery: extent, depth, land and buildings | [Colab](https://colab.research.google.com/github/IFRCGo/montandon-notebooks/blob/main/book/notebooks/10_CEMS_Flood_Satellite_Imagery.ipynb) |
 
 ## Data Sources
 
