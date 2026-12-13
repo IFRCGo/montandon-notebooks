@@ -63,7 +63,7 @@ The [cookbook contents](book/myst.yml) define the reading order. File prefixes a
 |---|---|---|
 | [3. Multi-Source Hazard Analysis](book/notebooks/02_Montandon_data_analysis.ipynb) | Compare provider IDs and explore Storm Boris records on IFRC maps. Switch to a table to see the same filtered values. | [Colab](https://colab.research.google.com/github/IFRCGo/montandon-notebooks/blob/main/book/notebooks/02_Montandon_data_analysis.ipynb) |
 | [4. Time-Series Decomposition](book/notebooks/03_Time_Series_Analysis.ipynb) | Compare flood and cyclone starts in South Asia. Separate seasonal variation from trend and check the Bangladesh example. | [Colab](https://colab.research.google.com/github/IFRCGo/montandon-notebooks/blob/main/book/notebooks/03_Time_Series_Analysis.ipynb) |
-| [5. EM-DAT People-Impact Mining](book/notebooks/09_EMDAT_Impact_Analysis.ipynb) | EM-DAT people impact analysis with memory-optimized CSV export | [Colab](https://colab.research.google.com/github/IFRCGo/montandon-notebooks/blob/main/book/notebooks/09_EMDAT_Impact_Analysis.ipynb) |
+| [5. EM-DAT People-Impact Analysis](book/notebooks/09_EMDAT_Impact_Analysis.ipynb) | EM-DAT people impact analysis with memory-optimized CSV export | [Colab](https://colab.research.google.com/github/IFRCGo/montandon-notebooks/blob/main/book/notebooks/09_EMDAT_Impact_Analysis.ipynb) |
 
 ### Part III — Visualization Recipes
 

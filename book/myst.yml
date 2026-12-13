@@ -62,7 +62,7 @@ project:
         - file: notebooks/03_Time_Series_Analysis.ipynb
           title: "Recipe 4: Time-Series Decomposition"
         - file: notebooks/09_EMDAT_Impact_Analysis.ipynb
-          title: "Recipe 5: EM-DAT People-Impact Mining"
+          title: "Recipe 5: EM-DAT People-Impact Analysis"
 
     - title: "Part III — Visualization Recipes"
       children:

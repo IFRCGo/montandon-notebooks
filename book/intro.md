@@ -43,7 +43,7 @@ across types, enabling event → hazard → impact analysis in a single workflow
 :link: notebooks/02_Montandon_data_analysis.ipynb
 **Recipe 3** Multi-source hazard-code analysis with stacked charts.
 **Recipe 4** STL decomposition and Mann–Kendall trend tests.
-**Recipe 5** EM-DAT people-impact mining & natural-disaster filtering.
+**Recipe 5** EM-DAT People-Impact Analysis & natural-disaster filtering.
 :::
 
 :::{grid-item-card} Part III — Visualization

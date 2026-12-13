@@ -63,7 +63,7 @@ The numbers below follow the cookbook order. For example, Recipe 2 opens `08_Que
 |---|---|
 | [3. Multi-Source Hazard Analysis](notebooks/02_Montandon_data_analysis.ipynb) | [Recipe 3 in Colab](https://colab.research.google.com/github/IFRCGo/montandon-notebooks/blob/main/book/notebooks/02_Montandon_data_analysis.ipynb) |
 | [4. Time-Series Decomposition](notebooks/03_Time_Series_Analysis.ipynb) | [Recipe 4 in Colab](https://colab.research.google.com/github/IFRCGo/montandon-notebooks/blob/main/book/notebooks/03_Time_Series_Analysis.ipynb) |
-| [5. EM-DAT People-Impact Mining](notebooks/09_EMDAT_Impact_Analysis.ipynb) | [Recipe 5 in Colab](https://colab.research.google.com/github/IFRCGo/montandon-notebooks/blob/main/book/notebooks/09_EMDAT_Impact_Analysis.ipynb) |
+| [5. EM-DAT People-Impact Analysis](notebooks/09_EMDAT_Impact_Analysis.ipynb) | [Recipe 5 in Colab](https://colab.research.google.com/github/IFRCGo/montandon-notebooks/blob/main/book/notebooks/09_EMDAT_Impact_Analysis.ipynb) |
 
 ### Part III — Visualization Recipes
 
