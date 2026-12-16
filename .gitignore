@@ -122,3 +122,7 @@ stac_api_response.json
 # Local analysis notebooks (not tracked)
 montandon_notebooks/wildfire_analysis.ipynb
 uv.lock
+
+# Folders the recipes write when run locally
+book/notebooks/recipe3_outputs/
+book/notebooks/recipe8_outputs/
