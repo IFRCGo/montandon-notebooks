@@ -103,7 +103,7 @@ montandon_notebooks/india_heatwave_dashboard.ipynb
 montandon_notebooks/montandon_case_studies.ipynb 
 *.py
 !scripts/
-!scripts/inject_binder_buttons.py
+!scripts/link_colab.py
 !scripts/share_map_bundle.py
 montandon_notebooks/montandon_errors.md 
 montandon_example_2.ipynb 
@@ -124,5 +124,4 @@ montandon_notebooks/wildfire_analysis.ipynb
 uv.lock
 
 # Folders the recipes write when run locally
-book/notebooks/recipe3_outputs/
-book/notebooks/recipe8_outputs/
+book/notebooks/recipe*_outputs/
