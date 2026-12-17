@@ -1,6 +1,6 @@
-// MyST renders the launch dialog in a portal and navigates without a full reload.
+// MyST navigates without a full reload, so the Colab links are refreshed on every page change.
 (() => {
-  const { repo, ref, binder } = document.currentScript.dataset;
+  const { repo, ref } = document.currentScript.dataset;
   const notebooks = new Map(Object.entries(JSON.parse(document.currentScript.dataset.notebooks)));
   // Leave the server-rendered body unchanged for MyST hydration.
   document.currentScript.remove();
@@ -26,21 +26,37 @@
     .myst-fm-block-header:has(.myst-fm-launch-button) :is(.myst-fm-block-badges a, .myst-fm-edit-link, .myst-fm-downloads-button, .myst-fm-launch-button) svg {
       width: 20px; height: 20px; margin: 0; display: block;
     }
-    .myst-fm-launch-modal { max-width: min(400px, calc(100vw - 24px)); }
-    .cookbook-launch { display: flex; flex-wrap: wrap; gap: 8px; padding: 6px 6px 12px 0; }
-    .cookbook-launch a {
-      display: inline-flex; padding: 7px 12px; border: 1px solid currentColor; border-radius: 6px;
-      color: inherit; font: 600 14px/1.4 system-ui; text-decoration: none;
-    }
-    .cookbook-launch a:first-child { background: #882e46; border-color: #882e46; color: white; }
-    .cookbook-launch a:hover { text-decoration: underline; }
-    .myst-jp-nb-toolbar { position: relative; top: auto; }
+    a[data-colab="launch"] svg { opacity: .65; }
+    a[data-colab="launch"]:hover svg { opacity: 1; }
+    a[data-colab="launch"]:focus-visible { outline: 2px solid #DA283D; outline-offset: 2px; }
     @media (max-width: 345px) {
       .myst-fm-block-header:has(.myst-fm-launch-button) .myst-fm-block-subject { flex-basis:100%; }
       .myst-fm-block-header:has(.myst-fm-launch-button) .flex-grow {display:none;}
     }
   `;
 
+  // The rocket opens the notebook in Colab; MyST's own launch button cannot do that.
+  function updateRocket(header, url) {
+    let rocket = header?.querySelector('a[data-colab="launch"]');
+    if (!header || !url) {
+      rocket?.remove();
+      return;
+    }
+    const native = header.querySelector("button.myst-fm-launch-button");
+    if (!rocket) {
+      rocket = document.createElement("a");
+      rocket.className = "myst-fm-launch-button text-inherit hover:text-inherit";
+      rocket.dataset.colab = "launch";
+      rocket.title = "Open in Google Colab";
+      rocket.setAttribute("aria-label", rocket.title);
+      rocket.target = "_blank";
+      rocket.rel = "noopener noreferrer";
+      rocket.innerHTML = '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5c3 2.4 4.3 5.8 4.3 9.3 0 1.4-.3 2.8-.9 4H8.6a10 10 0 0 1-.9-4c0-3.5 1.3-6.9 4.3-9.3z"/><circle cx="12" cy="9.5" r="1.7"/><path d="M8.2 13.3 5.4 16v3.2l3.2-1.6M15.8 13.3l2.8 2.7v3.2l-3.2-1.6M10.2 20.2c.4 1 1 1.6 1.8 1.8.8-.2 1.4-.8 1.8-1.8"/></svg>';
+      if (native) native.replaceWith(rocket);
+      else header.append(rocket);
+    } else native?.remove();
+    if (rocket.href !== url) rocket.href = url;
+  }
 
   function updateLaunchers() {
     const header = document.querySelector(".myst-fm-block-header");
@@ -68,24 +84,7 @@
     for (const link of document.querySelectorAll('a[href^="' + colab + '"]')) {
       if (link.textContent.trim() === "Open in Colab" && link.href !== url) link.href = url;
     }
-
-    const modal = document.querySelector(".myst-fm-launch-modal");
-    if (!modal || !path) return;
-    const previous = modal.querySelector(".cookbook-launch");
-    if (previous?.firstElementChild.href === url) return;
-    const shortcuts = document.createElement("div");
-    shortcuts.className = "cookbook-launch";
-    const binderUrl = binder + "/v2/gh/" + repo + "/" + ref + "?urlpath=lab/tree" + path;
-    for (const [label, href] of [["Open in Google Colab", url], ["Open in Binder", binderUrl]]) {
-      const link = document.createElement("a");
-      link.textContent = label;
-      link.href = href;
-      link.target = "_blank";
-      link.rel = "noopener noreferrer";
-      shortcuts.append(link);
-    }
-    if (previous) previous.replaceWith(shortcuts);
-    else modal.prepend(shortcuts);
+    updateRocket(header, path ? url : null);
   }
 
   // Let MyST hydrate the server-rendered controls before adding DOM children.

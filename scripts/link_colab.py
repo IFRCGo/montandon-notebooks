@@ -1,3 +1,10 @@
+"""Link each built notebook page to Google Colab.
+
+Adds scripts/notebook_launch.js to every built index.html. In the browser the
+script puts an "Open in Colab" rocket button in each notebook page header and
+points the top-bar "Open in Colab" action at that page's notebook.
+"""
+
 from __future__ import annotations
 
 import argparse
@@ -10,18 +17,15 @@ from pathlib import Path
 LAUNCH_SCRIPT = Path(__file__).with_name("notebook_launch.js").read_text(encoding="utf-8")
 
 
-def inject_button(
-    content: str, binder_url: str, binder_repo: str, binder_ref: str, notebooks: dict[str, str]
-) -> tuple[str, bool]:
+def inject_launcher(content: str, repo: str, ref: str, notebooks: dict[str, str]) -> tuple[str, bool]:
     """Install on all entry pages so client-side navigation also gets the launcher."""
     if "</body>" not in content:
         return content, False
     script = (
         '<script data-cookbook-launch="true" '
         f'data-notebooks="{html.escape(json.dumps(notebooks), quote=True)}" '
-        f'data-binder="{html.escape(binder_url.rstrip("/"), quote=True)}" '
-        f'data-repo="{html.escape(binder_repo, quote=True)}" '
-        f'data-ref="{html.escape(binder_ref, quote=True)}">'
+        f'data-repo="{html.escape(repo, quote=True)}" '
+        f'data-ref="{html.escape(ref, quote=True)}">'
         f'{LAUNCH_SCRIPT}</script>'
     )
     existing = re.compile(r'<script data-cookbook-launch="true".*?</script>', re.DOTALL)
@@ -37,11 +41,10 @@ def iter_index_files(build_dir: Path) -> list[Path]:
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Add Colab and Binder shortcuts to the MyST launch menu")
+    parser = argparse.ArgumentParser(description="Link each notebook page to Google Colab")
     parser.add_argument("--build-dir", required=True, help="Path to built HTML directory, e.g. book/_build/html")
-    parser.add_argument("--binder-url", required=True, help="BinderHub base URL, e.g. https://mybinder.org")
-    parser.add_argument("--binder-repo", required=True, help="GitHub repo in owner/name format")
-    parser.add_argument("--binder-ref", default="main", help="Git ref/branch for Binder")
+    parser.add_argument("--repo", required=True, help="GitHub repo in owner/name format")
+    parser.add_argument("--ref", default="main", help="Git ref/branch that Colab opens")
     parser.add_argument("--dry-run", action="store_true", help="Report files that would change without writing")
     args = parser.parse_args()
 
@@ -65,13 +68,7 @@ def main() -> int:
     for html_file in iter_index_files(build_dir):
         scanned_files += 1
         original = html_file.read_text(encoding="utf-8")
-        updated, changed = inject_button(
-            original,
-            binder_url=args.binder_url,
-            binder_repo=args.binder_repo,
-            binder_ref=args.binder_ref,
-            notebooks=notebooks,
-        )
+        updated, changed = inject_launcher(original, repo=args.repo, ref=args.ref, notebooks=notebooks)
 
         if not changed:
             continue

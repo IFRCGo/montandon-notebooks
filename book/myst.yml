@@ -27,16 +27,6 @@ project:
   plugins:
     - https://github.com/developmentseed/myst-anywidget-static-export/releases/download/v0.3.2/plugin.mjs
 
-  # Launch button (rocket icon) — opens notebook in Binder in a new tab
-  binder: https://mybinder.org/v2/gh/IFRCGo/montandon-notebooks/HEAD
-
-  # In-page execution (Thebe) — run code cells directly on the page
-  jupyter:
-    binder:
-      url: https://mybinder.org
-      repo: IFRCGo/montandon-notebooks
-      ref: main
-
   # Math macros used across notebooks
   math:
     # Mann-Kendall statistic
@@ -90,8 +80,6 @@ site:
     - title: Montandon STAC API
       url: https://ifrcgo.org/stac-browser/
   actions:
-    - title: Launch Binder
-      url: https://mybinder.org/v2/gh/IFRCGo/montandon-notebooks/HEAD
     - title: Open in Colab
       url: https://colab.research.google.com/github/IFRCGo/montandon-notebooks/
   options:

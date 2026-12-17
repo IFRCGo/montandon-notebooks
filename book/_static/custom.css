@@ -160,7 +160,7 @@ header.bd-header a {
   white-space: nowrap;
 }
 
-/* Action buttons (Launch Binder / Open in Colab) */
+/* Action buttons (Open in Colab) */
 .navbar .btn,
 .navbar a.btn,
 .navbar [class*="btn-"],

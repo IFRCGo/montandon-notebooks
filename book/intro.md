@@ -67,8 +67,8 @@ and the land and buildings under the water.
 ## Quick Start
 
 :::{tip}
-To run any recipe **without installing anything**, click the
-**Launch Binder** button at the top of each notebook page.
+To run any recipe **without installing anything**, click **Open in Colab**
+(or the rocket icon) at the top of each notebook page.
 :::
 
 For local development:
