@@ -4,9 +4,9 @@ Explore disaster records through the IFRC Montandon SpatioTemporal Asset Catalog
 
 [Getting Started](https://ifrcgo.org/montandon-notebooks/getting-started/) · [Open Recipe 1 in Colab](https://colab.research.google.com/github/IFRCGo/montandon-notebooks/blob/main/book/notebooks/01_Getting_Started_Montandon_STAC_API.ipynb) · [Browse the notebooks](book/notebooks/)
 
-## Run Recipes 1–4
+## Run the recipes
 
-These recipes query the [Montandon STAC API](https://montandon-eoapi.ifrc.org/stac). For live searches, sign in to [IFRC GO](https://go.ifrc.org/) and generate a personal Montandon token under **Account → Account Details → External Connections**. See the [Montandon access guide](https://montandondata.org/get-started.html).
+All ten recipes query the [Montandon STAC API](https://montandon-eoapi.ifrc.org/stac). For live searches, you need your own token from the [Montandon page in IFRC GO](https://go.ifrc.org/montandon-landing).
 
 Use the masked prompt or provide `MONTANDON_API_TOKEN` through your local environment or Colab Secrets. Keep tokens out of code, outputs and version control.
 

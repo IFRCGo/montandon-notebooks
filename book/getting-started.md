@@ -6,13 +6,11 @@ To change a search, get your personal token and run Recipe 1 in Google Colab or 
 
 ## Get a Montandon token
 
-1. Sign in to [IFRC GO](https://go.ifrc.org/) with an approved account.
-2. Open **Account → Account Details** and find **External Connections**.
-3. Under **Montandon – Global Crisis Data Bank**, select **Generate new token**. Store the token privately.
+You need an approved IFRC GO account and your own Montandon token. Follow the steps on the [Montandon page in IFRC GO](https://go.ifrc.org/montandon-landing). In your GO account, the token is under **Account Details → External Connections**. Store it privately.
 
 See the [Montandon access guide](https://montandondata.org/get-started.html) for registration and account instructions.
 
-Recipes 1–4 use the [Montandon STAC API](https://montandon-eoapi.ifrc.org/stac). Each live search requires your own `MONTANDON_API_TOKEN`. Use the masked prompt if you prefer to enter it only for the current session.
+All ten recipes use the [Montandon STAC API](https://montandon-eoapi.ifrc.org/stac). Each live search requires your own `MONTANDON_API_TOKEN`. Use the masked prompt if you prefer to enter it only for the current session.
 
 ## Run your first search
 

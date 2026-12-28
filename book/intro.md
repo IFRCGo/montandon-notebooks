@@ -2,127 +2,62 @@
 
 :::{admonition} About This Cookbook
 :class: important
-A hands-on collection of **10 ready-to-run recipes** for querying, analysing, and
-visualising disaster data through the IFRC Montandon STAC API — from your first
-API call to animated cyclone-track maps and cascading-impact case studies.
+Ten **ready-made analyses (notebooks)** for exploring disaster data in Montandon, from a first search to satellite images of a flood. Read the saved results on each page, or run a recipe yourself and change the search.
 :::
-
----
 
 ## What Is Montandon?
 
-**Montandon** is the IFRC's disaster-data platform. It provides a single,
-standards-based [SpatioTemporal Asset Catalog (STAC)](https://stacspec.org)
-endpoint that aggregates records from multiple authoritative sources
-{cite}`stac_spec`.
+Montandon is an IFRC digital asset, developed within GO, and open as a shared data resource for the whole humanitarian community. It brings records of hazards, disasters and their impacts from many sources into one common format.
 
-The platform organises every record into three linked item types:
-
-| Item Type | Description | Example Collections |
-|-----------|-------------|---------------------|
-| **Event** | A discrete disaster occurrence | `gdacs-events`, `emdat-events`, `glide-events` |
-| **Hazard** | Physical parameters of the event | `gdacs-hazards`, `usgs-hazards`, `ibtracs-hazards` |
-| **Impact** | Human, economic, and infrastructure consequences | `emdat-impacts`, `idmc-gidd-impacts` |
-
-Items sharing the same `monty:corr_id` (correlation&nbsp;ID) can be joined
-across types, enabling event → hazard → impact analysis in a single workflow.
-
----
+- **New to Montandon?** Read the introduction and get access on the [Montandon page in IFRC GO](https://go.ifrc.org/montandon-landing).
+- **Need the technical detail?** See the [data sources and data model](https://ifrcgo.org/monty-stac-extension/model/sources/) in the technical documentation.
 
 ## Cookbook at a Glance
 
-::::{grid} 2
+::::{grid} 1 1 2 2
 
 :::{grid-item-card} Part I — Foundations
-:link: notebooks/01_Getting_Started_Montandon_STAC_API.ipynb
-**Recipe 1** Connect, authenticate, and run your first STAC query.
-**Recipe 2** Master the Queryables schema and CQL2 filter language.
+**[Recipe 1](notebooks/01_Getting_Started_Montandon_STAC_API.ipynb)** Connect to Montandon, run a first search and trace a shelter figure from the 2024 floods in Spain to its source.
+
+**[Recipe 2](notebooks/08_Queryables_Deep_Dive.ipynb)** Find out which fields you can search, then filter flood, earthquake and displacement records in the Philippines.
 :::
 
 :::{grid-item-card} Part II — Data Analysis
-:link: notebooks/02_Montandon_data_analysis.ipynb
-**Recipe 3** Multi-source hazard-code analysis with stacked charts.
-**Recipe 4** STL decomposition and Mann–Kendall trend tests.
-**Recipe 5** EM-DAT People-Impact Analysis & natural-disaster filtering.
+**[Recipe 3](notebooks/02_Montandon_data_analysis.ipynb)** Compare how different sources describe Storm Boris and the September 2024 floods in Central Europe.
+
+**[Recipe 4](notebooks/03_Time_Series_Analysis.ipynb)** Compare when flood and cyclone records begin in Bangladesh, and separate seasonal patterns from longer changes.
+
+**[Recipe 5](notebooks/09_EMDAT_Impact_Analysis.ipynb)** Find deaths and people affected in EM-DAT, using floods in eight South Asian countries in 2020.
 :::
 
 :::{grid-item-card} Part III — Visualization
-:link: notebooks/04_Recent_Cyclone_Tracking.ipynb
-**Recipe 6** Animated cyclone tracking with Saffir–Simpson colouring.
-**Recipe 7** Global earthquake cluster maps with magnitude sizing.
-**Recipe 8** Cold-wave impact dashboards with Plotly.
+**[Recipe 6](notebooks/04_Recent_Cyclone_Tracking.ipynb)** Animate the track of Hurricane Beryl and find the 24 hours when it strengthened most.
+
+**[Recipe 7](notebooks/05_Earthquakes_visualization.ipynb)** Map earthquakes and check which hazard and impact reports belong with a selected event.
+
+**[Recipe 8](notebooks/06_Snow_Cold_Wave_Impact_Analysis.ipynb)** Explore the reported impacts of cold waves and snowstorms in Europe and Central Asia on a dashboard.
 :::
 
 :::{grid-item-card} Part IV — Advanced
-:link: notebooks/07_cascading_impacts_analysis.ipynb
-**Recipe 9** Cascading-impact analysis: 2023 Türkiye–Syria earthquake,
-aftershocks, triggered landslides, and displacement data.
-**Recipe 10** Crete flood from satellite imagery: before/after swipe, flood depth,
-and the land and buildings under the water.
+**[Recipe 9](notebooks/07_cascading_impacts_analysis.ipynb)** Follow the February 2023 earthquakes in Türkiye and Syria from the shaking to the reported impacts.
+
+**[Recipe 10](notebooks/10_CEMS_Flood_Satellite_Imagery.ipynb)** Compare satellite images from before and after the 2026 flood in Crete, with flood depth, land and buildings.
 :::
 ::::
-
----
 
 ## Quick Start
 
-:::{tip}
-To run any recipe **without installing anything**, click **Open in Colab**
-(or the rocket icon) at the top of each notebook page.
-:::
+You can read every recipe without an account. To run one, you need your own Montandon token.
 
-For local development:
+1. Follow the steps in [Getting Started](getting-started.md) to get your token.
+2. Open a recipe and select **Open in Colab** at the top of the page. There is nothing to install on your computer.
 
-```bash
-git clone https://github.com/IFRCGo/montandon-notebooks.git
-cd montandon-notebooks
-pip install uv && uv sync
-export MONTANDON_API_TOKEN='<your_token>'   # see Getting Started
-uv run jupyter lab
-```
+To work on your own computer instead, see the [local setup](https://github.com/IFRCGo/montandon-notebooks#run-locally).
 
-Detailed instructions are in [Getting Started](getting-started.md).
+## Support
 
----
-
-## Data Sources
-
-::::{tab-set}
-:::{tab-item} Events & Hazards
-- **GDACS** — Global Disaster Alert and Coordination System {cite}`gdacs`
-- **EM-DAT** — Emergency Events Database {cite}`emdat`
-- **GLIDE** — Global Identifier for disaster events {cite}`glide`
-- **USGS** — U.S. Geological Survey earthquake catalogue {cite}`usgs_earthquake`
-- **IBTrACS** — International Best Track Archive for Climate Stewardship {cite}`ibtracs`
-- **PDC** — Pacific Disaster Center {cite}`pdc`
-- **CEMS** — Copernicus Emergency Management Service rapid mapping {cite}`cems`
-:::
-
-:::{tab-item} Impacts
-- **EM-DAT** — People, economic, and infrastructure impacts {cite}`emdat`
-- **IDMC** — Internal displacement data {cite}`idmc`
-- **IFRC** — Red Cross / Red Crescent field reports
-- **DesInventar** — National loss databases
-:::
-::::
-
----
-
-## Support & Resources
-
-| Resource | Link |
-|----------|------|
-| Montandon STAC Extension Doc | <https://ifrcgo.org/monty-stac-extension/> |
-| Repository | <https://github.com/IFRCGo/montandon-notebooks> |
-| Contact | [im@ifrc.org](mailto:im@ifrc.org) |
+For help with access or data, use the contact on the [Montandon page in IFRC GO](https://go.ifrc.org/montandon-landing). To report a problem with a recipe, [open an issue on GitHub](https://github.com/IFRCGo/montandon-notebooks/issues).
 
 ## License
 
-These examples are provided under the **MIT License**. Data accessed through the
-Montandon API is subject to each provider's own licence terms.
-
----
-
-```{bibliography}
-:filter: docname in docnames
-```
+These examples are provided under the **MIT License**. Data accessed through the Montandon API is subject to each provider's own licence terms.
