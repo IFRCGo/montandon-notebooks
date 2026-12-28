@@ -96,6 +96,8 @@ Recipe 3 can also use the IFRC country boundaries. Follow the [IFRC mapping guid
 - `POL-country.json`, `ROU-country.json`, `SVK-country.json`
 
 Without these files, the country outlines come from Natural Earth.
+
+**About the boundaries.** Natural Earth boundaries and place names can differ from those used by IFRC. The maps do not imply any opinion of the IFRC or National Societies on the legal status of a territory or of its authorities.
 :::
 
 **Recipe 4 · Bangladesh.** Compare flood and cyclone starts on the same scale. In the saved example, four flood IDs start in June and seven cyclone IDs start in May. Check the monthly table below the chart to see the other months.

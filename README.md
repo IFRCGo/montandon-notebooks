@@ -48,6 +48,8 @@ The maps in Recipes 3, 6, 7, 8 and 9 use a Natural Earth background unless you p
 
 Recipe 3 can also use the IFRC country boundaries. Follow the [IFRC mapping guide](https://go-wiki.ifrc.org/en/user_guide/making_maps_using_mapbox) to find `GO-admin-json/country/Europe`. Place `AUT-country.json`, `CZE-country.json`, `HUN-country.json`, `POL-country.json`, `ROU-country.json` and `SVK-country.json` beside the notebook or upload them to **Files** in Colab. Without them, the outlines come from Natural Earth.
 
+**About the boundaries.** Natural Earth boundaries and place names can differ from those used by IFRC. The maps do not imply any opinion of the IFRC or National Societies on the legal status of a territory or of its authorities.
+
 The saved maps open without a Mapbox token. In Recipe 3, choose **Table** to read the country values for the active filters. The labels show country totals. They do not locate individual events or trace flood boundaries.
 
 ### Inspect the results
