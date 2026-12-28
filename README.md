@@ -10,6 +10,10 @@ All ten recipes query the [Montandon STAC API](https://montandon-eoapi.ifrc.org/
 
 Use the masked prompt or provide `MONTANDON_API_TOKEN` through your local environment or Colab Secrets. Keep tokens out of code, outputs and version control.
 
+### On the recipe page
+
+Recipes 1, 3, 6 and 9 also run on their pages in the [online cookbook](https://ifrcgo.org/montandon-notebooks/). Press the power button, choose **Run all cells** and enter your token. Python runs in your browser. To change the code or keep the output files, use Colab or a local copy.
+
 ### Google Colab
 
 1. Choose a Colab link below. On a cookbook recipe page, use **Open in Colab** or the rocket menu beside **Downloads**.

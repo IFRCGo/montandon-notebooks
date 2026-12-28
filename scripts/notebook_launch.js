@@ -1,9 +1,14 @@
-// MyST navigates without a full reload, so the Colab links are refreshed on every page change.
+// The Colab links and the power button are refreshed on every page change, with or without a full reload.
 (() => {
   const { repo, ref } = document.currentScript.dataset;
   const notebooks = new Map(Object.entries(JSON.parse(document.currentScript.dataset.notebooks)));
+  const litePages = new Set(JSON.parse(document.currentScript.dataset.lite));
   // Leave the server-rendered body unchanged for MyST hydration.
   document.currentScript.remove();
+  const pageSlug = () => location.pathname.split("/").filter(Boolean).pop();
+  // The <head> style from link_colab.py keeps the power button hidden unless this attribute is set.
+  const showPowerButton = () => document.documentElement.toggleAttribute("data-cookbook-lite", litePages.has(pageSlug()));
+  showPowerButton();
   const colab = "https://colab.research.google.com/github/" + repo + "/";
   const style = document.createElement("style");
   style.textContent = `
@@ -33,7 +38,46 @@
       .myst-fm-block-header:has(.myst-fm-launch-button) .myst-fm-block-subject { flex-basis:100%; }
       .myst-fm-block-header:has(.myst-fm-launch-button) .flex-grow {display:none;}
     }
+    .cookbook-slow-start {
+      margin: 0 0 16px; padding: 12px 16px; border-left: 4px solid #F59E0B; border-radius: 4px;
+      background: #FFF4D6; color: #1A1A1A;
+    }
   `;
+
+  // When Python cannot start (for example, the network blocks PyPI), cells stay busy and nothing says why.
+  const runButtons = 'button[title="Run all cells"], button[title="Run cell"]';
+  const outputs = () => [...document.querySelectorAll(".myst-jp-nb-block .jp-OutputArea-output")].map((output) =>
+    output.closest(".myst-jp-nb-block").id + output.textContent + output.querySelectorAll("img, iframe, svg, canvas, table").length);
+  const note = document.createElement("div");
+  note.className = "cookbook-slow-start";
+  note.setAttribute("role", "status");
+  note.textContent = "This is taking longer than expected. If nothing appears, open this recipe in Google Colab instead.";
+  let page, savedOutputs, runButtonsSince, noteTimer, pythonAnswered;
+
+  function watchPython() {
+    if (page !== pageSlug()) {
+      clearTimeout(noteTimer);
+      note.remove();
+      page = pageSlug();
+      savedOutputs = new Set();
+      runButtonsSince = noteTimer = pythonAnswered = undefined;
+    }
+    if (pythonAnswered || !litePages.has(page)) return;
+    // MyST draws the saved results again just after the Run buttons appear, so those are not an answer.
+    if (!runButtonsSince && document.querySelector(runButtons)) runButtonsSince = Date.now();
+    if (runButtonsSince && Date.now() - runButtonsSince < 10000) outputs().forEach((output) => savedOutputs.add(output));
+    if (noteTimer && (document.querySelector(".jp-Stdin-input") || outputs().some((output) => !savedOutputs.has(output)))) {
+      clearTimeout(noteTimer);
+      note.remove();
+      pythonAnswered = true;
+    }
+  }
+
+  function waitForPython(event) {
+    if (noteTimer || pythonAnswered || !litePages.has(page) || !event.target.closest?.(runButtons)) return;
+    outputs().forEach((output) => savedOutputs.add(output));
+    noteTimer = setTimeout(() => document.querySelector(".myst-fm-block")?.after(note), 60000);
+  }
 
   // The rocket opens the notebook in Colab; MyST's own launch button cannot do that.
   function updateRocket(header, url) {
@@ -59,8 +103,10 @@
   }
 
   function updateLaunchers() {
+    showPowerButton();
+    watchPython();
     const header = document.querySelector(".myst-fm-block-header");
-    const slug = location.pathname.split("/").filter(Boolean).pop();
+    const slug = pageSlug();
     const edit = header?.querySelector(".myst-fm-edit-link:not([data-fallback])");
     const path = notebooks.get(slug) || edit?.pathname.match(/\/book\/notebooks\/[^/]+\.ipynb$/)?.[0];
     const fallback = header?.querySelector("[data-fallback]");
@@ -92,6 +138,7 @@
     if (style.isConnected) return;
     document.head.append(style);
     window.addEventListener("popstate", updateLaunchers);
+    document.addEventListener("click", waitForPython, true);
     updateLaunchers();
     new MutationObserver(updateLaunchers).observe(document.body, {
       childList: true, subtree: true, attributes: true, attributeFilter: ["href"],
