@@ -1,6 +1,6 @@
 # Getting Started
 
-[Open Recipe 1](notebooks/01_Getting_Started_Montandon_STAC_API.ipynb) to explore the Montandon catalogue. You can read the saved results and expand **Source** to see the Python without signing in or installing anything.
+This cookbook has ten ready-made analyses (notebooks), called recipes. [Open Recipe 1](notebooks/01_Getting_Started_Montandon_STAC_API.ipynb) to explore the Montandon catalogue. You can read the saved results and expand **Source** to see the Python without signing in or installing anything.
 
 To change a search, get your personal token and run Recipe 1 in Google Colab or JupyterLab.
 
@@ -85,20 +85,22 @@ The numbers below follow the cookbook order. For example, Recipe 2 opens `08_Que
 - **Map 1** counts provider IDs tagged to each country. Zero means the search found no matching IDs.
 - **Map 2** shows one reported impact measure at a time. A dash means the selected report has no figure.
 
-:::{dropdown} What do I need to rebuild the IFRC maps?
-The saved maps can be explored without a Mapbox token. To rebuild them, supply `MAPBOX_API_TOKEN` with access to the IFRC basemap, alongside your Montandon token. Recipes 1, 2 and 4 need no map files.
+:::{dropdown} Do I need a Mapbox token or map files?
+No. You can explore the saved maps without them. When you run Recipes 3, 6, 7, 8 or 9 yourself, the maps use a Natural Earth background, so they look different from the saved ones.
 
-Follow the [IFRC mapping guide](https://go-wiki.ifrc.org/en/user_guide/making_maps_using_mapbox) to find `GO-admin-json/country/Europe`. Copy these six country GeoJSON files beside the notebook or upload them to **Files** in Colab.
+To use the IFRC basemap, add `MAPBOX_API_TOKEN` to Colab Secrets and grant the notebook access, or set it in your local environment before you start JupyterLab. The token needs access to the IFRC style. The notebooks do not ask for it.
+
+Recipe 3 can also use the IFRC country boundaries. Follow the [IFRC mapping guide](https://go-wiki.ifrc.org/en/user_guide/making_maps_using_mapbox) to find `GO-admin-json/country/Europe`. Copy these six country GeoJSON files beside the notebook or upload them to **Files** in Colab.
 
 - `AUT-country.json`, `CZE-country.json`, `HUN-country.json`
 - `POL-country.json`, `ROU-country.json`, `SVK-country.json`
 
-In Colab, grant the notebook access to both secrets or use the masked prompts. Run the cells in order.
+Without these files, the country outlines come from Natural Earth.
 :::
 
 **Recipe 4 · Bangladesh.** Compare flood and cyclone starts on the same scale. In the saved example, four flood IDs start in June and seven cyclone IDs start in May. Check the monthly table below the chart to see the other months.
 
-In Recipes 3 and 4, expand **View figure data** where available to inspect the plotted values. When you run the notebooks, look in `recipe3_outputs` and `recipe4_outputs` for the charts and CSVs. Recipe 3 also saves the interactive maps as HTML.
+Expand **View figure data** where available to inspect the plotted values. When you run Recipes 3 to 9, look for the charts and data in a folder named after the recipe, such as `recipe3_outputs`.
 
 ## Troubleshooting
 
@@ -110,6 +112,8 @@ Check that you have a current Montandon token from IFRC GO. In Colab, check the 
 Install the packages listed under **Environment Setup** for that recipe. In JupyterLab, check that the notebook kernel uses the same Python environment where you installed the packages. Restart the kernel and run the cells in order.
 :::
 
-:::{dropdown} A map is blank or a country file is missing
-Check the six filenames above and the Mapbox token’s access to the IFRC style. The interactive maps load Leaflet over the internet. If the interactive view is unavailable, use the country coverage table and **Map 2 data** in the saved notebook.
+:::{dropdown} A map is blank or does not use the IFRC basemap
+The interactive maps need an internet connection. If one stays blank, check your connection and run the cell again. For Recipe 3, you can also read the country coverage table and **Map 2 data** in the saved notebook.
+
+If the background is Natural Earth, check that the notebook can read `MAPBOX_API_TOKEN` and that the token has access to the IFRC style. If an outline in Recipe 3 comes from Natural Earth, check the filenames above.
 :::

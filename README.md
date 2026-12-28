@@ -1,6 +1,6 @@
 # Montandon Data Cookbook
 
-Explore disaster records through the IFRC Montandon SpatioTemporal Asset Catalog (STAC) API. The [online cookbook](https://ifrcgo.org/montandon-notebooks/) includes saved results you can read without a token. Expand **Source** to see how a search or figure was made.
+Ten ready-made analyses (notebooks) for exploring disaster records through the IFRC Montandon SpatioTemporal Asset Catalog (STAC) API. The [online cookbook](https://ifrcgo.org/montandon-notebooks/) includes saved results you can read without a token. Expand **Source** to see how a search or figure was made.
 
 [Getting Started](https://ifrcgo.org/montandon-notebooks/getting-started/) · [Open Recipe 1 in Colab](https://colab.research.google.com/github/IFRCGo/montandon-notebooks/blob/main/book/notebooks/01_Getting_Started_Montandon_STAC_API.ipynb) · [Browse the notebooks](book/notebooks/)
 
@@ -14,7 +14,7 @@ Use the masked prompt or provide `MONTANDON_API_TOKEN` through your local enviro
 
 1. Choose a Colab link below. On a cookbook recipe page, use **Open in Colab** or the rocket menu beside **Downloads**.
 2. To use a saved token, open **Secrets**, add `MONTANDON_API_TOKEN` and enable **Notebook access** for that recipe.
-3. Follow **Environment Setup** and select **Runtime → Run all**. Recipe 3 needs the map inputs listed below.
+3. Follow **Environment Setup** and select **Runtime → Run all**.
 
 ### Run locally
 
@@ -36,15 +36,23 @@ python -m jupyterlab
 
 Open `book/notebooks/01_Getting_Started_Montandon_STAC_API.ipynb` and choose **Run → Run All Cells**. Look for the connection message in Step 2 and a sample of records in Step 4. Each recipe also includes setup instructions for running the downloaded notebook on its own.
 
-### Recipe 3 map inputs
+Recipe 10 needs a few more libraries. If you use uv, start the command with `uv pip install` instead of `python -m pip install`.
 
-To rebuild the maps, provide `MAPBOX_API_TOKEN` with access to the IFRC basemap. Follow the [IFRC mapping guide](https://go-wiki.ifrc.org/en/user_guide/making_maps_using_mapbox) to find `GO-admin-json/country/Europe`. Place `AUT-country.json`, `CZE-country.json`, `HUN-country.json`, `POL-country.json`, `ROU-country.json` and `SVK-country.json` beside the notebook or upload them to **Files** in Colab.
+```bash
+python -m pip install rasterio geopandas overturemaps "lonboard==0.17.0" "manywidgets[lonboard,numpy]==0.3.0"
+```
 
-The saved maps open without your own Mapbox token. Choose **Table** to read the country values for the active filters. The labels show country totals. They do not locate individual events or trace flood boundaries.
+### Map backgrounds (optional)
+
+The maps in Recipes 3, 6, 7, 8 and 9 use a Natural Earth background unless you provide `MAPBOX_API_TOKEN` with access to the IFRC basemap. Set it in Colab Secrets or your local environment. The notebooks do not ask for it.
+
+Recipe 3 can also use the IFRC country boundaries. Follow the [IFRC mapping guide](https://go-wiki.ifrc.org/en/user_guide/making_maps_using_mapbox) to find `GO-admin-json/country/Europe`. Place `AUT-country.json`, `CZE-country.json`, `HUN-country.json`, `POL-country.json`, `ROU-country.json` and `SVK-country.json` beside the notebook or upload them to **Files** in Colab. Without them, the outlines come from Natural Earth.
+
+The saved maps open without a Mapbox token. In Recipe 3, choose **Table** to read the country values for the active filters. The labels show country totals. They do not locate individual events or trace flood boundaries.
 
 ### Inspect the results
 
-Recipe 2 exports its filtered records to CSV. Recipes 3 and 4 include figure data tables and write CSVs and PNGs to `recipe3_outputs/` and `recipe4_outputs/`. Recipe 3 also exports its two interactive maps as HTML. Download any files you want to keep before ending a Colab session.
+Recipe 2 exports its filtered records to CSV. Recipes 3 to 9 each write their data and figures to a folder named after the recipe, such as `recipe3_outputs/`. Download any files you want to keep before ending a Colab session.
 
 ## Notebooks
 
@@ -63,34 +71,23 @@ The [cookbook contents](book/myst.yml) define the reading order. File prefixes a
 |---|---|---|
 | [3. Multi-Source Hazard Analysis](book/notebooks/02_Montandon_data_analysis.ipynb) | Compare provider IDs and explore Storm Boris records on IFRC maps. Switch to a table to see the same filtered values. | [Colab](https://colab.research.google.com/github/IFRCGo/montandon-notebooks/blob/main/book/notebooks/02_Montandon_data_analysis.ipynb) |
 | [4. Time-Series Decomposition](book/notebooks/03_Time_Series_Analysis.ipynb) | Compare flood and cyclone starts in South Asia. Separate seasonal variation from trend and check the Bangladesh example. | [Colab](https://colab.research.google.com/github/IFRCGo/montandon-notebooks/blob/main/book/notebooks/03_Time_Series_Analysis.ipynb) |
-| [5. EM-DAT People-Impact Analysis](book/notebooks/09_EMDAT_Impact_Analysis.ipynb) | EM-DAT people impact analysis with memory-optimized CSV export | [Colab](https://colab.research.google.com/github/IFRCGo/montandon-notebooks/blob/main/book/notebooks/09_EMDAT_Impact_Analysis.ipynb) |
+| [5. EM-DAT People-Impact Analysis](book/notebooks/09_EMDAT_Impact_Analysis.ipynb) | Find deaths and people affected in EM-DAT, using floods in eight South Asian countries in 2020. | [Colab](https://colab.research.google.com/github/IFRCGo/montandon-notebooks/blob/main/book/notebooks/09_EMDAT_Impact_Analysis.ipynb) |
 
 ### Part III — Visualization Recipes
 
 | Notebook | What to explore | Run |
 |---|---|---|
-| [6. Cyclone Track Animation](book/notebooks/04_Recent_Cyclone_Tracking.ipynb) | Tracking recent cyclone events | [Colab](https://colab.research.google.com/github/IFRCGo/montandon-notebooks/blob/main/book/notebooks/04_Recent_Cyclone_Tracking.ipynb) |
-| [7. Earthquake Cluster Maps](book/notebooks/05_Earthquakes_visualization.ipynb) | Interactive earthquake visualization | [Colab](https://colab.research.google.com/github/IFRCGo/montandon-notebooks/blob/main/book/notebooks/05_Earthquakes_visualization.ipynb) |
-| [8. Cold-Wave Impact Dashboard](book/notebooks/06_Snow_Cold_Wave_Impact_Analysis.ipynb) | Winter hazard impact analysis | [Colab](https://colab.research.google.com/github/IFRCGo/montandon-notebooks/blob/main/book/notebooks/06_Snow_Cold_Wave_Impact_Analysis.ipynb) |
+| [6. Cyclone Track Animation](book/notebooks/04_Recent_Cyclone_Tracking.ipynb) | Animate the track of Hurricane Beryl and find the 24 hours when it strengthened most. | [Colab](https://colab.research.google.com/github/IFRCGo/montandon-notebooks/blob/main/book/notebooks/04_Recent_Cyclone_Tracking.ipynb) |
+| [7. Earthquake Cluster Maps](book/notebooks/05_Earthquakes_visualization.ipynb) | Map earthquakes and check which hazard and impact reports belong with a selected event. | [Colab](https://colab.research.google.com/github/IFRCGo/montandon-notebooks/blob/main/book/notebooks/05_Earthquakes_visualization.ipynb) |
+| [8. Cold-Wave Impact Dashboard](book/notebooks/06_Snow_Cold_Wave_Impact_Analysis.ipynb) | Explore the reported impacts of cold waves and snowstorms in Europe and Central Asia on a dashboard. | [Colab](https://colab.research.google.com/github/IFRCGo/montandon-notebooks/blob/main/book/notebooks/06_Snow_Cold_Wave_Impact_Analysis.ipynb) |
 
 ### Part IV — Advanced Recipes
 
 | Notebook | What to explore | Run |
 |---|---|---|
-| [9. Cascading-Impact Analysis](book/notebooks/07_cascading_impacts_analysis.ipynb) | Cascading disaster impact analysis | [Colab](https://colab.research.google.com/github/IFRCGo/montandon-notebooks/blob/main/book/notebooks/07_cascading_impacts_analysis.ipynb) |
-| [10. Crete Flood from Satellite Imagery](book/notebooks/10_CEMS_Flood_Satellite_Imagery.ipynb) | Crete flood from satellite imagery: extent, depth, land and buildings | [Colab](https://colab.research.google.com/github/IFRCGo/montandon-notebooks/blob/main/book/notebooks/10_CEMS_Flood_Satellite_Imagery.ipynb) |
+| [9. Cascading-Impact Analysis](book/notebooks/07_cascading_impacts_analysis.ipynb) | Follow the February 2023 earthquakes in Türkiye and Syria from the shaking to the reported impacts. | [Colab](https://colab.research.google.com/github/IFRCGo/montandon-notebooks/blob/main/book/notebooks/07_cascading_impacts_analysis.ipynb) |
+| [10. Crete Flood from Satellite Imagery](book/notebooks/10_CEMS_Flood_Satellite_Imagery.ipynb) | Compare satellite images from before and after the 2026 flood in Crete, with flood depth, land and buildings. | [Colab](https://colab.research.google.com/github/IFRCGo/montandon-notebooks/blob/main/book/notebooks/10_CEMS_Flood_Satellite_Imagery.ipynb) |
 
 ## Data Sources
 
-The Montandon STAC API aggregates disaster and hazard data from multiple sources:
-
-- **GDACS** - Global Disaster Alert and Coordination System
-- **EM-DAT** - Emergency Events Database
-- **GLIDE** - Global Library of Insurance Disaster Events
-- **DesInventar** - Disaster Inventory System
-- **GFD** - Geospatial Facility Database
-- **IBTRACS** - International Best Track Archive for Climate Stewardship
-- **IDMC** - Internal Displacement Monitoring Centre
-- **IFRCEVENT** - IFRC Event Database
-- **UNDRR-ISC** - UN Disaster Risk Reduction Registry
-- **CEMS** - Copernicus Emergency Management Service
+Montandon brings together records from many sources. See the [list of sources](https://ifrcgo.org/monty-stac-extension/model/sources/) in the technical documentation.
