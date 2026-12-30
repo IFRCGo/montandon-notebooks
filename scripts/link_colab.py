@@ -18,10 +18,16 @@ from pathlib import Path
 LAUNCH_SCRIPT = Path(__file__).with_name("notebook_launch.js").read_text(encoding="utf-8")
 
 # Recipes whose code runs on the page. Only these show MyST's power button.
+# Listed as Recipes 1 to 9 in order: the number at the start of a file name is not the recipe number.
 LITE_NOTEBOOKS = [
     "01_Getting_Started_Montandon_STAC_API.ipynb",
+    "08_Queryables_Deep_Dive.ipynb",
     "02_Montandon_data_analysis.ipynb",
+    "03_Time_Series_Analysis.ipynb",
+    "09_EMDAT_Impact_Analysis.ipynb",
     "04_Recent_Cyclone_Tracking.ipynb",
+    "05_Earthquakes_visualization.ipynb",
+    "06_Snow_Cold_Wave_Impact_Analysis.ipynb",
     "07_cascading_impacts_analysis.ipynb",
 ]
 

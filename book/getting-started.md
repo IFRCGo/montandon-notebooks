@@ -18,7 +18,7 @@ On a recipe page, **Open in Colab** opens that notebook. You can also select **O
 
 ::::{tab-set}
 :::{tab-item} On the recipe page
-You can run Recipes 1, 3, 6 and 9 on their own pages. Python runs in your browser, so there is nothing to install.
+You can run Recipes 1 to 9 on their own pages. Python runs in your browser, so there is nothing to install. Recipe 10 needs Colab or a local copy.
 
 1. Open [Recipe 1](notebooks/01_Getting_Started_Montandon_STAC_API.ipynb) and press the power button at the top of the page.
 2. Choose **Run all cells**. The first start can take about a minute.

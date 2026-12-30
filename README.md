@@ -12,7 +12,7 @@ Use the masked prompt or provide `MONTANDON_API_TOKEN` through your local enviro
 
 ### On the recipe page
 
-Recipes 1, 3, 6 and 9 also run on their pages in the [online cookbook](https://ifrcgo.org/montandon-notebooks/). Press the power button, choose **Run all cells** and enter your token. Python runs in your browser. To change the code or keep the output files, use Colab or a local copy.
+Recipes 1 to 9 also run on their pages in the [online cookbook](https://ifrcgo.org/montandon-notebooks/). Press the power button, choose **Run all cells** and enter your token. Python runs in your browser. To change the code or keep the output files, use Colab or a local copy. Recipe 10 needs Colab or a local copy, because some of its libraries are not available in the browser.
 
 ### Google Colab
 
@@ -62,7 +62,20 @@ Recipe 2 exports its filtered records to CSV. Recipes 3 to 9 each write their da
 
 ## Notebooks
 
-The [cookbook contents](book/myst.yml) define the reading order. File prefixes are retained for existing links, so Recipe 2 uses `08_Queryables_Deep_Dive.ipynb`.
+The [cookbook contents](book/myst.yml) define the recipe numbers. The numbers in the file names are older and do not match them. They are kept so that existing links still work.
+
+| Recipe | File in `book/notebooks/` |
+|---|---|
+| 1 | `01_Getting_Started_Montandon_STAC_API.ipynb` |
+| 2 | `08_Queryables_Deep_Dive.ipynb` |
+| 3 | `02_Montandon_data_analysis.ipynb` |
+| 4 | `03_Time_Series_Analysis.ipynb` |
+| 5 | `09_EMDAT_Impact_Analysis.ipynb` |
+| 6 | `04_Recent_Cyclone_Tracking.ipynb` |
+| 7 | `05_Earthquakes_visualization.ipynb` |
+| 8 | `06_Snow_Cold_Wave_Impact_Analysis.ipynb` |
+| 9 | `07_cascading_impacts_analysis.ipynb` |
+| 10 | `10_CEMS_Flood_Satellite_Imagery.ipynb` |
 
 ### Part I — Foundations
 

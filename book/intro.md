@@ -51,7 +51,7 @@ You can read every recipe without an account. To run one, you need your own Mont
 
 1. Follow the steps in [Getting Started](getting-started.md) to get your token.
 2. Open a recipe and choose how to run it. Neither way needs anything installed on your computer.
-   - **On the recipe page (Recipes 1, 3, 6 and 9):** press the power button at the top, then **Run all cells**. You can run the code, but not change it.
+   - **On the recipe page (Recipes 1 to 9):** press the power button at the top, then **Run all cells**. You can run the code, but not change it.
    - **In Google Colab (every recipe):** select **Open in Colab** at the top of the page. You can change the code and save the files that a recipe creates.
 
 To work on your own computer instead, see the [local setup](https://github.com/IFRCGo/montandon-notebooks#run-locally).
