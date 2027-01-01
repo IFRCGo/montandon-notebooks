@@ -65,6 +65,12 @@ jobs:
           echo "Building JupyterBook with BASE_URL=${BASE_URL}"
           uv run myst build --html
 
+      # The browser code in Recipes 1 to 9 was tested with this Python (Pyodide) version.
+      - name: Check the in-browser Python version
+        run: |
+          grep -q 'pyodide/v0\.27\.0' _build/html/thebe-lite.min.js ||
+            echo "::warning::thebe-lite.min.js no longer names pyodide/v0.27.0. Check that Recipes 1 to 9 still run on the page."
+
       - name: Link notebook pages to Google Colab
         run: |
           uv run python scripts/link_colab.py \

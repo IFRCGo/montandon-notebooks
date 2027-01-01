@@ -2,7 +2,7 @@
 
 :::{admonition} About This Cookbook
 :class: important
-Ten **ready-made analyses (notebooks)** for exploring disaster data in Montandon, from a first search to satellite images of a flood. Read the saved results on each page, or run a recipe yourself and change the search.
+Ten **ready-made analyses (notebooks)** for exploring disaster data in Montandon, from a first search to satellite images of a flood. Read the saved results on each page, run a recipe yourself, or open it in Google Colab to change the search.
 :::
 
 ## What Is Montandon?
@@ -50,7 +50,9 @@ Montandon is an IFRC digital asset, developed within GO, and open as a shared da
 You can read every recipe without an account. To run one, you need your own Montandon token.
 
 1. Follow the steps in [Getting Started](getting-started.md) to get your token.
-2. Open a recipe and select **Open in Colab** at the top of the page. There is nothing to install on your computer.
+2. Open a recipe and choose how to run it. Neither way needs anything installed on your computer.
+   - **On the recipe page (Recipes 1 to 9):** press the power button at the top, then **Run all cells**. You can run the code, but not change it.
+   - **In Google Colab (every recipe):** select **Open in Colab** at the top of the page. You can change the code and save the files that a recipe creates.
 
 To work on your own computer instead, see the [local setup](https://github.com/IFRCGo/montandon-notebooks#run-locally).
 

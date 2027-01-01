@@ -2,7 +2,7 @@
 
 This cookbook has ten ready-made analyses (notebooks), called recipes. [Open Recipe 1](notebooks/01_Getting_Started_Montandon_STAC_API.ipynb) to explore the Montandon catalogue. You can read the saved results and expand **Source** to see the Python without signing in or installing anything.
 
-To change a search, get your personal token and run Recipe 1 in Google Colab or JupyterLab.
+To run Recipe 1 yourself, get your personal token first. You can run it on the recipe page, in Google Colab or in JupyterLab. To change a search, use Colab or JupyterLab.
 
 ## Get a Montandon token
 
@@ -17,6 +17,21 @@ All ten recipes use the [Montandon STAC API](https://montandon-eoapi.ifrc.org/st
 On a recipe page, **Open in Colab** opens that notebook. You can also select **Open in Google Colab** from the rocket menu beside **Downloads**. For a local copy, choose **Downloads** and select the `.ipynb` file.
 
 ::::{tab-set}
+:::{tab-item} On the recipe page
+You can run Recipes 1 to 9 on their own pages. Python runs in your browser, so there is nothing to install. Recipe 10 needs Colab or a local copy.
+
+1. Open [Recipe 1](notebooks/01_Getting_Started_Montandon_STAC_API.ipynb) and press the power button at the top of the page.
+2. Choose **Run all cells**. The first start can take about a minute.
+3. Enter your token in the hidden box when it appears below the first code cell.
+
+Good to know:
+
+- Your token is not saved. You will be asked for it again after you close or reload the page.
+- You cannot change the code or download the files that a recipe creates. Use Colab or a local copy for that.
+- Maps use a Natural Earth background, so they look different from the saved ones. Reload the page to see the saved results again.
+- If nothing appears, your network may block the libraries. Open the recipe in Colab instead.
+:::
+
 :::{tab-item} Google Colab
 1. [Open Recipe 1 in Google Colab](https://colab.research.google.com/github/IFRCGo/montandon-notebooks/blob/main/book/notebooks/01_Getting_Started_Montandon_STAC_API.ipynb). The first code cell installs `pystac-client`.
 2. Open **Secrets** using the key icon. Add `MONTANDON_API_TOKEN` as the name and your token as the value. Enable **Notebook access** for this recipe. For a single session, skip this step and use the masked prompt.
@@ -102,12 +117,12 @@ Without these files, the country outlines come from Natural Earth.
 
 **Recipe 4 · Bangladesh.** Compare flood and cyclone starts on the same scale. In the saved example, four flood IDs start in June and seven cyclone IDs start in May. Check the monthly table below the chart to see the other months.
 
-Expand **View figure data** where available to inspect the plotted values. When you run Recipes 3 to 9, look for the charts and data in a folder named after the recipe, such as `recipe3_outputs`.
+Expand **View figure data** where available to inspect the plotted values. When you run Recipes 3 to 9 in Colab or on your computer, look for the charts and data in a folder named after the recipe, such as `recipe3_outputs`.
 
 ## Troubleshooting
 
 :::{dropdown} The API returned 401 Unauthorized
-Check that you have a current Montandon token from IFRC GO. In Colab, check the secret name and notebook access. Locally, remove an expired environment variable or replace it before restarting Jupyter. Rerun the connection cell without printing the token.
+Check that you have a current Montandon token from IFRC GO. On the recipe page, run the setup cell again and enter the token. In Colab, check the secret name and notebook access. Locally, remove an expired environment variable or replace it before restarting Jupyter. Rerun the connection cell without printing the token.
 :::
 
 :::{dropdown} Python cannot find a library

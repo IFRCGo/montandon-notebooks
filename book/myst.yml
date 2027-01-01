@@ -6,6 +6,10 @@ project:
     - name: Arun Gandhi
       affiliation: IFRC
   github: IFRCGo/montandon-notebooks
+  # Runs code cells in the reader's browser. scripts/notebook_launch.js shows
+  # the power button only on the recipes listed in scripts/link_colab.py.
+  jupyter:
+    lite: true
   license: MIT
   subject: Disaster Data Analytics
   keywords:
